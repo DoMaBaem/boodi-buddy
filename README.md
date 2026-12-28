@@ -115,6 +115,26 @@ https://github.com/user-attachments/assets/a33357ae-727b-42ba-8597-ffd86d0f94f6
 
 핀 번호는 **Nano 33 BLE Rev2** 기준입니다. Uno는 팀의 GPS 모듈에 전원만 공급합니다. Nano·Uno·GPS의 GND를 공통으로 연결하고 Nano 신호선에는 3.3V 논리 레벨을 사용합니다. [실물 배선과 진단](hardware/ble-diagnostics/README.md) · [발표 회로도 4–5쪽](docs/BoodiBuddy_12조.pdf)
 
+### Database Design · SQLite ERD
+
+게임 상태, AI 행동 이력, 활성 캐릭터와 GPS 산책 정산을 관리하는 **6개 테이블·56개 컬럼·5개 외래키** 구조입니다.
+
+<details>
+<summary><strong>ERD 펼쳐 보기</strong> · Entity–Relationship Diagram</summary>
+
+<p align="center">
+  <a href="docs/assets/BoodiBuddy_ERD.png"><img src="docs/assets/BoodiBuddy_ERD.png" width="100%" alt="부디버디 SQLite ERD: pets, game_events, active_pet, walk_sessions, walk_visits, campus_places 및 외래키 관계"></a>
+  <br><sub>SQLite ERD · 원본 이미지를 클릭하면 확대할 수 있습니다.</sub>
+</p>
+
+- `game_events.request_id`의 UNIQUE 제약으로 웹 요청 중복을 방지합니다.
+- `walk_visits`는 `(session_id, place_id)` 복합 기본키로 산책별 방문 지점을 관리합니다.
+- 외래키 제약 활성화 및 기존 DB 이관·무결성 검사는 [원본 PR #18](https://github.com/mightyTeddy922/boodi-buddy/pull/18)에 기록되어 있습니다.
+
+[편집 가능한 draw.io 원본](docs/assets/BoodiBuddy_ERD.drawio) · [테이블 정의서](docs/specifications/table-definition.md) · [SQLite DDL](docs/specifications/ddl.sql)
+
+</details>
+
 ## 2. 디렉터리 구조
 
 | 경로 | 주요 파일과 역할 |
