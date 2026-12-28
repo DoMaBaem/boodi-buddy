@@ -25,6 +25,25 @@
   <a href="jetson/analysis/README.md"><strong>실험 결과</strong></a>
 </p>
 
+## My Contributions · 개인 기여
+
+> 이 저장소는 3인 팀 프로젝트 Boodi Buddy의 개인 포트폴리오용 Fork입니다. 원본 프로젝트는 [mightyTeddy922/boodi-buddy](https://github.com/mightyTeddy922/boodi-buddy)이며, 아래는 [DoMaBaem](https://github.com/DoMaBaem)이 작성하여 원본에 병합된 **20개 Pull Request**를 기준으로 정리한 참여 내역입니다. 기존 팀원별 역할과 프로젝트 설명은 아래에 그대로 유지합니다.
+
+| 분야 | 담당 구현 및 검증 | 원본 PR |
+| --- | --- | --- |
+| **Embedded & IoT** | Nano 33 BLE Rev2 게임 펌웨어 및 TFT·입력 장치·센서 연동, GPS 기반 산책 정산, BLE 재연결 및 DHT11 수신 안정화 | [#5](https://github.com/mightyTeddy922/boodi-buddy/pull/5) · [#8](https://github.com/mightyTeddy922/boodi-buddy/pull/8) · [#16](https://github.com/mightyTeddy922/boodi-buddy/pull/16) · [#22](https://github.com/mightyTeddy922/boodi-buddy/pull/22) |
+| **Web & Data** | Flask 대시보드, 센서 시뮬레이터, Raspberry Pi Mosquitto 실시간 통신, SQLite 외래키 및 데이터 이관, Nano와 웹 상태 동기화 | [#3](https://github.com/mightyTeddy922/boodi-buddy/pull/3) · [#6](https://github.com/mightyTeddy922/boodi-buddy/pull/6) · [#13](https://github.com/mightyTeddy922/boodi-buddy/pull/13) · [#15](https://github.com/mightyTeddy922/boodi-buddy/pull/15) · [#18](https://github.com/mightyTeddy922/boodi-buddy/pull/18) |
+| **On-device AI Integration** | YOLO 음식 인식과 게임 연동, 웹에서 AI 행동 요청 및 실물 Nano 실행, 장치 ACK 기반 결과 보고·놀이 상태 동기화 | [#11](https://github.com/mightyTeddy922/boodi-buddy/pull/11) · [#20](https://github.com/mightyTeddy922/boodi-buddy/pull/20) · [#21](https://github.com/mightyTeddy922/boodi-buddy/pull/21) · [#24](https://github.com/mightyTeddy922/boodi-buddy/pull/24) · [#25](https://github.com/mightyTeddy922/boodi-buddy/pull/25) |
+| **Performance Engineering** | Jetson에서 GGUF 후보 및 TensorRT 엔진 비교, YOLO 지연시간·모델 품질 평가, 밥 주기 병목 및 GPU 자원 분석 | [#23](https://github.com/mightyTeddy922/boodi-buddy/pull/23) · [#26](https://github.com/mightyTeddy922/boodi-buddy/pull/26) |
+| **Design & Reproducibility** | 시스템 아키텍처와 통신·DB 명세, 통합 검증 계획, 최종 발표자료 및 팀 학습 노트북 정리 | [#4](https://github.com/mightyTeddy922/boodi-buddy/pull/4) · [#17](https://github.com/mightyTeddy922/boodi-buddy/pull/17) · [#27](https://github.com/mightyTeddy922/boodi-buddy/pull/27) · [#28](https://github.com/mightyTeddy922/boodi-buddy/pull/28) |
+
+**대표 기술 결과** (원본 PR의 기록 기준)
+
+- Jetson Orin Nano Super에서 YOLO26n TensorRT FP16 평균 추론 시간 **12.61 ms** (PyTorch FP32 28.91 ms 대비 **56.4% 감소**), 평가 이미지 기준 mAP50–95는 약 0.2518로 유지. [#23](https://github.com/mightyTeddy922/boodi-buddy/pull/23)
+- 밥 주기 사진 재생·가상 장치 응답 시험에서 바나나 인식 성공 시 평균 **1,137 ms**, LLM 판단·보고 구간이 전체 시간의 **92.8%**를 차지함을 분석했습니다. 실제 웹캠부터 기기 화면까지의 종단 간 지연 측정과는 구분됩니다. [#26](https://github.com/mightyTeddy922/boodi-buddy/pull/26)
+
+[전체 병합 PR 보기](https://github.com/mightyTeddy922/boodi-buddy/pulls?q=is%3Apr+is%3Amerged+author%3ADoMaBaem) · [팀원 및 역할](#8-팀원-및-역할) · [Jetson 실험 및 재현 절차](jetson/analysis/README.md)
+
 <a id="demo"></a>
 
 https://github.com/user-attachments/assets/a33357ae-727b-42ba-8597-ffd86d0f94f6
